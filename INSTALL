@@ -1,0 +1,39 @@
+INSTALLATION
+============
+
+Requirements
+------------
+  * An NVIDIA GPU (any compute capability >= 5.0; tested target: Tesla T4)
+  * CUDA Toolkit 11.0 or newer (provides nvcc and the CUDA runtime)
+  * g++ with C++17 support (GCC 9+)
+  * GNU make, bash
+  * Python 3.8+ with numpy, Pillow and matplotlib (only for the data
+    preparation and report scripts; all are preinstalled on Google Colab)
+
+Option A: Google Colab (no local GPU needed)
+--------------------------------------------
+  1. Open notebooks/colab_run.ipynb in Colab (File > Upload notebook, or
+     open it from GitHub).
+  2. Runtime > Change runtime type > Hardware accelerator: T4 GPU.
+  3. Run all cells. The notebook clones the repo, builds, downloads the
+     SIPI images, runs ./run.sh and zips the results for download.
+
+Option B: Linux machine / Coursera lab with an NVIDIA GPU
+---------------------------------------------------------
+  git clone <your-repo-url> && cd cuda-batch-image-pipeline
+  pip install numpy pillow matplotlib          # if not already installed
+  make                                         # or: make ARCH=sm_86
+  python3 scripts/prepare_data.py --source sipi --sets misc aerials
+  ./run.sh
+
+Choosing ARCH
+-------------
+  The default is sm_75 (Tesla T4). The binary also embeds PTX, so it runs on
+  newer GPUs via JIT, but you can build natively:
+    sm_70 V100 | sm_75 T4, RTX 20xx | sm_80 A100 | sm_86 RTX 30xx
+    sm_89 L4, RTX 40xx | sm_90 H100
+  `nvidia-smi --query-gpu=compute_cap --format=csv` prints your GPU's value.
+
+If the SIPI download fails
+--------------------------
+  python3 scripts/prepare_data.py --source synthetic --count 64

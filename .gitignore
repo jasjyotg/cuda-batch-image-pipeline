@@ -1,0 +1,21 @@
+# Build output
+build/
+bin/*
+!bin/.gitkeep
+
+# Large regenerable data: inputs are recreated by scripts/prepare_data.py,
+# full-resolution outputs are summarized as PNGs in results/.
+data/raw/
+data/input/*
+!data/input/.gitkeep
+data/output/*
+!data/output/.gitkeep
+
+# Python / notebooks
+__pycache__/
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
